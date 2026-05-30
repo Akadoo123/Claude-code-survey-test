@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ลงทะเบียนรับสิทธิพิเศษ</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .logo-icon {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 26px;
+      color: #1a1a2e;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #666;
+      font-size: 14px;
+      margin-top: 8px;
+      margin-bottom: 36px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    label span.required {
+      color: #e74c3c;
+      margin-left: 4px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"] {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid #e8e8e8;
+      border-radius: 10px;
+      font-size: 15px;
+      color: #333;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102,126,234,0.15);
+    }
+
+    input.error {
+      border-color: #e74c3c;
+    }
+
+    .error-msg {
+      color: #e74c3c;
+      font-size: 12px;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .error-msg.show { display: block; }
+
+    .btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      margin-top: 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(102,126,234,0.4);
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    .privacy {
+      text-align: center;
+      font-size: 12px;
+      color: #999;
+      margin-top: 20px;
+    }
+
+    .success-screen {
+      text-align: center;
+      display: none;
+    }
+
+    .success-screen.show { display: block; }
+
+    .form-section.hide { display: none; }
+
+    .checkmark {
+      width: 80px;
+      height: 80px;
+      background: #eafaf1;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+
+    .success-screen h2 {
+      font-size: 24px;
+      color: #1a1a2e;
+      margin-bottom: 12px;
+    }
+
+    .success-screen p {
+      color: #666;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .admin-link {
+      display: block;
+      text-align: center;
+      margin-top: 32px;
+      font-size: 12px;
+      color: #bbb;
+      text-decoration: none;
+    }
+
+    .admin-link:hover { color: #667eea; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="form-section" id="formSection">
+      <div class="logo">
+        <div class="logo-icon">🎁</div>
+        <h1>ลงทะเบียนรับสิทธิพิเศษ</h1>
+        <p class="subtitle">กรอกข้อมูลเพื่อรับโปรโมชั่นและสิทธิพิเศษจากเรา</p>
+      </div>
+
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label>ชื่อ - นามสกุล <span class="required">*</span></label>
+          <input type="text" id="name" placeholder="เช่น สมชาย ใจดี" />
+          <div class="error-msg" id="nameErr">กรุณากรอกชื่อ-นามสกุล</div>
+        </div>
+
+        <div class="form-group">
+          <label>เบอร์โทรศัพท์ <span class="required">*</span></label>
+          <input type="tel" id="phone" placeholder="เช่น 081-234-5678" maxlength="12" />
+          <div class="error-msg" id="phoneErr">กรุณากรอกเบอร์โทรศัพท์ให้ถูกต้อง (10 หลัก)</div>
+        </div>
+
+        <div class="form-group">
+          <label>อีเมล <span style="color:#999;font-weight:400;font-size:12px;">(ไม่บังคับ)</span></label>
+          <input type="email" id="email" placeholder="เช่น example@email.com" />
+          <div class="error-msg" id="emailErr">รูปแบบอีเมลไม่ถูกต้อง</div>
+        </div>
+
+        <button type="submit" class="btn">ลงทะเบียนเลย ✨</button>
+      </form>
+
+      <p class="privacy">🔒 ข้อมูลของท่านจะถูกเก็บเป็นความลับและใช้เพื่อการติดต่อเท่านั้น</p>
+    </div>
+
+    <div class="success-screen" id="successScreen">
+      <div class="checkmark">✅</div>
+      <h2>ลงทะเบียนสำเร็จ!</h2>
+      <p>ขอบคุณที่ลงทะเบียนกับเรา<br>เราจะติดต่อกลับเพื่อแจ้งสิทธิพิเศษของท่านเร็วๆ นี้</p>
+      <button class="btn" style="margin-top:28px;" onclick="resetForm()">ลงทะเบียนอีกครั้ง</button>
+    </div>
+
+    <a href="admin.html" class="admin-link">⚙️ เข้าระบบผู้ดูแล</a>
+  </div>
+
+  <script>
+    const phoneInput = document.getElementById('phone');
+
+    phoneInput.addEventListener('input', () => {
+      let v = phoneInput.value.replace(/\D/g, '');
+      if (v.length > 3 && v.length <= 6) v = v.slice(0,3) + '-' + v.slice(3);
+      else if (v.length > 6) v = v.slice(0,3) + '-' + v.slice(3,6) + '-' + v.slice(6,10);
+      phoneInput.value = v;
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.replace(/\D/g, '');
+      const email = document.getElementById('email').value.trim();
+
+      // validate name
+      if (!name) {
+        document.getElementById('name').classList.add('error');
+        document.getElementById('nameErr').classList.add('show');
+        valid = false;
+      } else {
+        document.getElementById('name').classList.remove('error');
+        document.getElementById('nameErr').classList.remove('show');
+      }
+
+      // validate phone
+      if (phone.length !== 10) {
+        document.getElementById('phone').classList.add('error');
+        document.getElementById('phoneErr').classList.add('show');
+        valid = false;
+      } else {
+        document.getElementById('phone').classList.remove('error');
+        document.getElementById('phoneErr').classList.remove('show');
+      }
+
+      // validate email (optional)
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('email').classList.add('error');
+        document.getElementById('emailErr').classList.add('show');
+        valid = false;
+      } else {
+        document.getElementById('email').classList.remove('error');
+        document.getElementById('emailErr').classList.remove('show');
+      }
+
+      if (!valid) return;
+
+      // save to localStorage
+      const customers = JSON.parse(localStorage.getItem('customers') || '[]');
+      customers.push({
+        id: Date.now(),
+        name,
+        phone: document.getElementById('phone').value,
+        email: email || '-',
+        registeredAt: new Date().toLocaleString('th-TH')
+      });
+      localStorage.setItem('customers', JSON.stringify(customers));
+
+      document.getElementById('formSection').classList.add('hide');
+      document.getElementById('successScreen').classList.add('show');
+    });
+
+    function resetForm() {
+      document.getElementById('registerForm').reset();
+      document.getElementById('formSection').classList.remove('hide');
+      document.getElementById('successScreen').classList.remove('show');
+    }
+  </script>
+</body>
+</html>
